@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090711">
+<title>NØX AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090711;color:white;
+ font-family:Arial,sans-serif;
+ display:flex;height:100dvh;
+}
+.sidebar{
+ width:260px;background:#100d1b;
+ padding:20px;border-right:1px solid #292137;
+}
+.logo{font-size:27px;font-weight:bold;color:#b58aff}
+.new{
+ margin-top:30px;padding:14px;
+ border:1px solid #49336d;border-radius:12px;
+ cursor:pointer;text-align:center;
+}
+.main{flex:1;display:flex;flex-direction:column}
+header{
+ padding:18px;border-bottom:1px solid #292137;
+ font-weight:bold;
+}
+.messages{
+ flex:1;overflow:auto;padding:20px;
+ display:flex;flex-direction:column;gap:16px;
+}
+.welcome{text-align:center;margin:auto;color:#c7b7df}
+.welcome h1{font-size:35px}
+.message{
+ padding:13px 16px;border-radius:14px;
+ max-width:85%;line-height:1.5;
+ white-space:pre-wrap;
+}
+.user{background:#39265a;align-self:flex-end}
+.bot{background:#191525;align-self:flex-start}
+.input-area{padding:15px;border-top:1px solid #292137}
+form{
+ display:flex;gap:10px;max-width:850px;margin:auto;
+}
+input{
+ flex:1;min-width:0;padding:15px;
+ border-radius:13px;border:1px solid #49336d;
+ background:#171321;color:white;font-size:15px;
+}
+button{
+ border:0;border-radius:12px;padding:0 20px;
+ background:#9258e8;color:white;font-weight:bold;
+ cursor:pointer;
+}
+@media(max-width:600px){
+ .sidebar{width:65px;padding:10px}
+ .logo{font-size:17px;writing-mode:vertical-rl}
+ .new{font-size:0;padding:12px}
+ .new:after{content:"+";font-size:20px}
+}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+ <div class="logo">NØX AI</div>
+ <div class="new" onclick="clearChat()">+ Novo chat</div>
+</aside>
+<main class="main">
+ <header>NØX AI <span style="color:#ad86e9">● Online</span></header>
+ <section class="messages" id="messages">
+  <div class="welcome">
+   <h1>NØX AI</h1>
+   <p>Sua inteligência artificial para desenvolvimento Roblox.</p>
+   <p>Como posso ajudar a construir seu jogo?</p>
+  </div>
+ </section>
+ <div class="input-area">
+  <form id="chat">
+   <input id="prompt" placeholder="Converse com a NØX AI..." autocomplete="off">
+   <button type="submit">Enviar</button>
+  </form>
+ </div>
+</main>
+<script>
+const messages=document.getElementById("messages");
+document.getElementById("chat").addEventListener("submit",e=>{
+ e.preventDefault();
+ const input=document.getElementById("prompt");
+ const value=input.value.trim();
+ if(!value)return;
+ const welcome=document.querySelector(".welcome");
+ if(welcome)welcome.remove();
+ addMessage(value,"user");
+ input.value="";
+ addMessage("Recebi seu comando! O cérebro de IA ainda será conectado. Em breve poderei planejar construções e trabalhar com os quatro servidores MCP.","bot");
+});
+function addMessage(text,type){
+ const div=document.createElement("div");
+ div.className="message "+type;
+ div.textContent=text;
+ messages.appendChild(div);
+ messages.scrollTop=messages.scrollHeight;
+}
+function clearChat(){
+ messages.innerHTML='<div class="welcome"><h1>NØX AI</h1><p>Como posso ajudar a construir seu jogo?</p></div>';
+}
+</script>
+</body>
+</html>
